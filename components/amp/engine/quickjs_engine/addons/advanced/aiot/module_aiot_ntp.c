@@ -168,7 +168,7 @@ int32_t aiot_amp_ntp_service(void *mqtt_handle, JSValue js_cb_ref)
     ntp_params = amp_malloc(sizeof(aiot_ntp_notify_param_t));
     if (!ntp_params) {
         amp_error(MOD_STR, "alloc device_ntp_notify_param_t fail");
-        return;
+        return -1;
     }
     memset(ntp_params, 0, sizeof(aiot_ntp_notify_param_t));
 

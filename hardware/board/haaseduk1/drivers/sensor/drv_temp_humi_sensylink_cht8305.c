@@ -53,7 +53,7 @@ void cht8305_getTempHumidity(float *humidity, float *temperature)
         LOGD("SENDOR", "temperature: %2f\n", *temperature);
     } else {
         LOGE("SENDOR", "Error on temp\n");
-        return 1;
+        return;
     }
 
     cht8305_humi = (buf[2] << 8) + buf[3];
@@ -63,7 +63,7 @@ void cht8305_getTempHumidity(float *humidity, float *temperature)
         LOGD("SENDOR", "humidity: %f\n", *humidity);
     } else {
         LOGE("SENDOR", "Error on humidity\n");
-        return 1;
+        return;
     }
 }
 

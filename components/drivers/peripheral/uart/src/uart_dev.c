@@ -1,6 +1,7 @@
 /*
  * Copyright (C) 2015-2021 Alibaba Group Holding Limited
  */
+#include <drivers/mutex.h>
 #include <poll.h>
 
 #include <aos/hal/uart.h>

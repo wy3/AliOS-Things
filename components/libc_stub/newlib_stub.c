@@ -447,8 +447,13 @@ struct _reent *__getreent(void)
 #endif
 
 ret_impure_ptr:
+#if (__NEWLIB__ == 4 && __NEWLIB_MINOR__ >= 3) || (__NEWLIB__ > 4)
+    /* newlib >= 4.3 removed __sdidinit/__sinit; _REENT_INIT(_PTR) fully
+     * initializes stdio, so the stdio bootstrap below is obsolete. */
+#else
     if (_impure_ptr->__sdidinit == 0) {
         __sinit(_impure_ptr);
     }
+#endif
     return _impure_ptr;
 }
